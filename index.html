@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercise 16 • Motion along the x-axis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f7;color:#162f44;font:16px/1.45 system-ui;font-variant-numeric:tabular-nums}main{max-width:1000px;margin:auto;padding:22px}small{font-weight:750;color:#006e74;letter-spacing:2px}h1{font-size:clamp(24px,4vw,36px);margin:4px 0}p{margin:5px 0 14px}section,details{background:white;border:1px solid #d6e2eb;border-radius:16px;padding:16px;margin-top:12px}h2{font-size:17px;margin:0}svg{display:block;width:100%;font:14px system-ui;fill:#415669}button,select{font:inherit;font-weight:600;border:1px solid #ccdbe5;color:inherit;background:white;border-radius:9px;padding:8px 13px;cursor:pointer}button:hover{background:#edf6fa}#play{background:#123d58;color:white;min-width:95px}input{accent-color:#007b80;min-width:60px;flex:1;cursor:pointer}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}output{font-weight:700;font-size:20px;min-width:72px;text-align:right}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.m{color:#00757b}.n{color:#bc4329}table{width:100%;border-collapse:collapse;text-align:right;margin:12px 0}td,th{padding:10px 2px;border-bottom:1px solid #e4edf2}th:first-child{text-align:left}aside{background:#e7f3f5;padding:12px;border-radius:10px}summary{cursor:pointer;font-weight:650}details p{margin:12px 0 0}#status{font-size:14px;margin-top:10px} @media(max-width:720px){main{padding:12px}.grid{display:block}section{padding:12px}.row{gap:6px}button,select{padding:7px 9px;font-size:14px}input{order:4;flex-basis:100%}output{margin-left:auto}table{font-size:14px}}
+</style>
+<main><small>GRADE 10 &nbsp; / &nbsp; EXERCISE 16</small>
+<h1>Do the particles meet?</h1>
+<p>At t = 0, <b class="m">M starts at +2 m</b> and <b class="n">N starts at −4 m</b>. Predict where each particle will be when their speeds are equal.</p>
+<section><h2>Motion along the x-axis</h2>
+<svg id="track" role="img" aria-label="Two particles shown above and below one common position axis"></svg>
+<div class="row"><button id="play">▶ Play</button><button id="reset">Reset</button><select id="rate" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select><input id="seek" aria-label="Time in seconds" type="range" min="0" max="9" step=".01" value="0"><output id="clock"></output><button id="end">9 s ↦</button></div></section>
+<div class="grid"><section><h2>Velocity vs. time</h2>
+<svg viewBox="0 0 420 250" id="graph" role="img" aria-label="M has constant velocity 18 metres per second. N increases linearly from zero to 18 metres per second in nine seconds."></svg>
+<div class="row"><label for="area">Shade distance for</label><select id="area"><option>Neither</option><option>M</option><option>N</option></select></div></section>
+<section><h2>Live measurements</h2>
+<table><thead><tr><th>Quantity</th><th class="m">● M</th><th class="n">◆ N</th></tr></thead><tbody id="values"></tbody></table>
+<aside>Separation &nbsp; <b id="gap"></b></aside><div id="status"></div></section></div>
+<h2 style="margin-top:20px">Check your reasoning</h2>
+<details><summary>a) What is the nature of each particle’s motion?</summary><p><b class="m">M</b> undergoes uniform rectilinear motion. Its horizontal line gives v = 18 m/s and a = 0.</p><p><b class="n">N</b> undergoes uniformly accelerated rectilinear motion from rest. The slope gives a = (18 − 0)/(9 − 0) = 2 m/s², so v = 2t in SI units.</p></details>
+<details><summary>b) How far does each particle travel in 9 s?</summary><p>Set the time to 9 s and shade each area in turn. Both velocities are nonnegative, so each area gives the distance traveled.</p><p><b class="m">M</b> covers a rectangle’s area, 18 × 9 = <b>162 m</b>.<br><b class="n">N</b> covers a triangle’s area, ½ × 9 × 18 = <b>81 m</b>.</p></details>
+<details><summary>c.i) When do they have the same speed?</summary><p>At point A, 2t = 18, so <b>t = 9 s</b>. Both particles move at 18 m/s in the positive x direction.</p></details>
+<details><summary>c.ii) Why don’t they meet at that instant?</summary><p>Meeting requires equal positions. Add each displacement to its initial position.</p><p><b class="m">M</b> has x = 2 + 18t = 2 + 162 = <b>164 m</b> at 9 s.<br><b class="n">N</b> has x = −4 + t² = −4 + 81 = <b>77 m</b> at 9 s.</p></details>
+<details><summary>c.iii) How far apart are they at 9 s?</summary><p>164 − 77 = <b>87 m</b>. The initial gap was 6 m, and M traveled 81 m farther than N. The gap grew until their speeds became equal.</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id),m='#00757b',n='#bc4329',gray='#dce6ec';
+const line=(x,y,u,v,c=gray,w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>',
+txt=(x,y,s,c='#415669',a='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'">'+s+'</text>',
+dot=(x,y,c,r=6)=>'<circle cx="'+x+'" cy="'+y+'" fill="'+c+'"/>',
+diamond=(x,y,r)=>'<path fill="'+n+'" d="M'+x+' '+(y-r)+'l'+r+' '+r+' -'+r+' '+r+' -'+r+' -'+r+'Z"/>';
+let t=0,playing=false,last,frame;
+function draw(){
+const a=2+18*t,b=t*t-4,fmt=x=>x.toFixed(2),W=Math.max(360,$('track').clientWidth),X=x=>22+(x+10)*(W-58)/180,A=X(a),B=X(b);
+$('track').setAttribute('viewBox','0 0 '+W+' 146');
+let s=line(10,65,W-12,65,'#536c80',1.6)+txt(W-11,70,'→')+txt(W-4,103,'x (m)',undefined,'end');
+for(let i=0;i<=160;i+=10)s+=line(X(i),61,X(i),70,'#536c80')+(i%(W<530?40:20)?'':txt(X(i),85,i));
+$('track').innerHTML=s+line(A,30,A,65,m,1.5,'4 3')+line(B,65,B,111,n,1.5,'4 3')+line(X(2),30,A,30,m,3)+line(X(-4),111,B,111,n,3)+dot(A,30,m,8)+diamond(B,111,10)+txt(A,16,'M',m)+txt(B,138,'N',n);
+let g=txt(12,16,'v (m/s)',undefined,'start')+txt(415,242,'t (s)',undefined,'end');
+for(let i=0;i<=9;i++)g+=line(44+38*i,26,44+38*i,204)+txt(44+38*i,224,i);
+for(let i=0;i<=18;i+=6)g+=line(44,204-i*9,386,204-i*9)+txt(26,209-i*9,i);
+const x=44+38*t,y=204-18*t,k=$('area').selectedIndex;
+if(k)g+='<polygon points="44,204 44,'+(k===1?42:204)+' '+x+','+(k===1?42:y)+' '+x+',204" fill="'+(k===1?m:n)+'" opacity=".18"/>';
+$('graph').innerHTML=g+line(44,22,44,204,'#415669',1.6)+line(44,204,398,204,'#415669',1.6)+line(44,42,386,42,m,3)+line(44,204,386,42,n,3)+txt(190,32,'M',m)+txt(205,115,'N',n)+txt(389,28,'A')+line(x,42,x,204,'#52657b',1.5,'4 4')+dot(x,42,m,8)+diamond(x,y,6);
+$('values').innerHTML=[['Velocity (m/s)',18,2*t],['Position (m)',a,b],['Distance (m)',18*t,t*t]].map(([q,u,v])=>'<tr><th>'+q+'</th><td>'+fmt(u)+'</td><td>'+fmt(v)+'</td></tr>').join('');
+$('clock').textContent=fmt(t)+' s';$('seek').value=t;$('gap').textContent=fmt(a-b)+' m';
+$('status').textContent=t===9?'Both speeds are 18 m/s. Compare the two positions.':'M is moving faster than N. The gap is increasing.';
+$('play').textContent=playing?'Ⅱ Pause':t===9?'↻ Replay':'▶ Play';
+}
+function stop(){cancelAnimationFrame(frame);playing=false}
+function jump(v){stop();t=v;draw()}
+function tick(now){t=Math.min(9,t+Math.max(0,now-last)*$('rate').value/1000);last=now;if(t>=8.995){t=9;stop()}else frame=requestAnimationFrame(tick);draw()}
+$('play').onclick=()=>{if(playing)return jump(t);if(t===9)t=0;playing=true;last=performance.now();frame=requestAnimationFrame(tick);draw()};
+$('reset').onclick=()=>jump(0);$('end').onclick=()=>jump(9);$('seek').oninput=e=>jump(+e.target.value);$('area').onchange=draw;window.onresize=draw;draw()
+</script></html>
